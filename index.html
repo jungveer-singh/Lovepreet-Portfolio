@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lovepreet Singh — Senior Frontend & Full-Stack Developer</title>
+  <meta name="description" content="Portfolio of Lovepreet Singh — Senior Frontend & Full-Stack Developer with 6+ years of experience across React, Next.js, WordPress, Shopify, and site infrastructure." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bgBase: '#09090b',
+            cardBg: '#18181b',
+            cardHover: '#1f1f23',
+            borderSubtle: '#27272a',
+            accentEmerald: '#10b981',
+            accentCyan: '#22d3ee',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle dark grid backdrop */
+    .bg-subtle-grid {
+      background-image:
+        linear-gradient(to right, rgba(39, 39, 42, 0.25) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(39, 39, 42, 0.25) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+
+    /* Ambient top glow */
+    .ambient-glow {
+      background: radial-gradient(650px circle at 50% -10%, rgba(16, 185, 129, 0.12), rgba(34, 211, 238, 0.05) 45%, transparent 75%);
+    }
+
+    /* Clean scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3f3f46;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-accentEmerald/30 selection:text-emerald-200">
+
+  <!-- Background Atmosphere -->
+  <div class="fixed inset-0 bg-subtle-grid pointer-events-none z-0"></div>
+  <div class="fixed inset-x-0 top-0 h-[560px] ambient-glow pointer-events-none z-0"></div>
+
+  <!-- 1. STICKY TOP NAVIGATION BAR -->
+  <header id="navbar" class="sticky top-0 z-40 w-full border-b border-transparent bg-bgBase/80 backdrop-blur-md transition-colors duration-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#top" class="text-lg sm:text-xl font-bold tracking-tight text-white flex items-center gap-0.5">
+        Lovepreet<span class="text-accentEmerald">.</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
+        <a href="#projects" class="hover:text-white transition-colors">Projects</a>
+        <a href="#experience" class="hover:text-white transition-colors">Experience</a>
+        <a href="#skills" class="hover:text-white transition-colors">Skills</a>
+        <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+      </nav>
+
+      <!-- Desktop CTA & Mobile Hamburger -->
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-lg bg-accentEmerald text-zinc-950 text-sm font-semibold hover:bg-emerald-400 transition-colors">
+          Hire Me
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden p-2 rounded-lg bg-cardBg border border-borderSubtle text-zinc-300 hover:text-white hover:border-zinc-600 transition-colors">
+          <svg id="icon-menu-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-menu-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="md:hidden hidden border-t border-borderSubtle bg-bgBase/95 backdrop-blur-xl">
+      <div class="px-4 py-4 space-y-1.5">
+        <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-cardBg transition-colors">Projects</a>
+        <a href="#experience" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-cardBg transition-colors">Experience</a>
+        <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-cardBg transition-colors">Skills</a>
+        <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:text-white hover:bg-cardBg transition-colors">Contact</a>
+        <div class="pt-2">
+          <a href="#contact" class="mobile-nav-link flex items-center justify-center w-full px-4 py-2.5 rounded-lg bg-accentEmerald text-zinc-950 text-sm font-semibold hover:bg-emerald-400 transition-colors">
+            Hire Me
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10">
+
+    <!-- 2. HERO SECTION -->
+    <section class="pt-16 pb-20 sm:pt-24 sm:pb-28">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <!-- Status Badge -->
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-cardBg border border-borderSubtle mb-7">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accentEmerald opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-accentEmerald"></span>
+            </span>
+            <span class="font-mono text-xs text-emerald-300 tracking-wide">Available for Freelance &amp; Full-Time</span>
+          </div>
+
+          <!-- Sharp Headline -->
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1] mb-6">
+            Frontend &amp; Full-Stack Developer building <span class="text-transparent bg-clip-text bg-gradient-to-r from-accentEmerald to-accentCyan">fast, scalable</span> web experiences.
+          </h1>
+
+          <!-- Concise Subheadline -->
+          <p class="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-2xl mb-9">
+            Hi, I’m <span class="text-zinc-200 font-medium">Lovepreet Singh</span>. With 6 years of hands-on experience across React, Next.js, WordPress, Shopify, and site infrastructure, I ship clean, high-converting products from discovery to production deployment.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-col sm:flex-row gap-3.5 mb-14">
+            <a href="#projects" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-accentEmerald text-zinc-950 font-semibold text-sm hover:bg-emerald-400 transition-colors">
+              View Projects
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3" />
+              </svg>
+            </a>
+            <button type="button" onclick="copyText('preetbajwa4550@gmail.com', 'Email copied to clipboard!')" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-cardBg border border-borderSubtle text-zinc-200 font-medium text-sm hover:border-zinc-500 hover:bg-cardHover transition-colors">
+              <svg class="w-4 h-4 text-accentEmerald" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75" />
+              </svg>
+              Copy Email
+            </button>
+          </div>
+
+          <!-- Quick Stats Row -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-8 border-t border-borderSubtle">
+            <div class="p-4 rounded-xl bg-cardBg/60 border border-borderSubtle">
+              <div class="font-mono text-xl font-bold text-white mb-0.5">6+ Years</div>
+              <div class="text-xs text-zinc-400">Experience Shipping Production Web Apps</div>
+            </div>
+            <div class="p-4 rounded-xl bg-cardBg/60 border border-borderSubtle">
+              <div class="font-mono text-xl font-bold text-accentEmerald mb-0.5">Shopify &amp; WP</div>
+              <div class="text-xs text-zinc-400">Custom Themes &amp; eCommerce Specialist</div>
+            </div>
+            <div class="p-4 rounded-xl bg-cardBg/60 border border-borderSubtle">
+              <div class="font-mono text-xl font-bold text-accentCyan mb-0.5">End-to-End</div>
+              <div class="text-xs text-zinc-400">UI Build, Hosting, DNS &amp; Security Delivery</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FEATURED PROJECTS SECTION (6 TOTAL PROJECTS) -->
+    <section id="projects" class="py-20 border-t border-borderSubtle">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Header & Filter Tabs -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-accentEmerald mb-2">01 / Featured Work</p>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Selected Projects</h2>
+          </div>
+
+          <div id="filter-tabs" class="flex flex-wrap gap-2">
+            <button type="button" data-filter="all" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-medium transition-colors bg-accentEmerald text-zinc-950 border border-accentEmerald">
+              All (6)
+            </button>
+            <button type="button" data-filter="shopify" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-medium transition-colors bg-cardBg text-zinc-300 border border-borderSubtle hover:border-zinc-500">
+              Shopify (2)
+            </button>
+            <button type="button" data-filter="wordpress" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-medium transition-colors bg-cardBg text-zinc-300 border border-borderSubtle hover:border-zinc-500">
+              WordPress (2)
+            </button>
+            <button type="button" data-filter="fullstack" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-medium transition-colors bg-cardBg text-zinc-300 border border-borderSubtle hover:border-zinc-500">
+              Full-Stack / JS (2)
+            </button>
+          </div>
+        </div>
+
+        <!-- 3-Column Responsive Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+ <!-- Project 2: Hou Digital Marketing [WordPress] -->
+          <article data-category="wordpress" class="project-card flex flex-col h-full rounded-2xl bg-cardBg border border-borderSubtle p-6 hover:border-accentCyan/60 hover:bg-cardHover transition-all">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md bg-accentCyan/10 border border-accentCyan/25 font-mono text-[11px] text-cyan-300">WordPress</span>
+              <span class="font-mono text-[11px] text-zinc-500">Live Site</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2.5">Hou Digital Marketing</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+              Digital marketing &amp; SEO agency website built on WordPress and Elementor, focused on crisp UI hierarchy, lead capture forms, and fast load performance.
+            </p>
+            <div class="mt-auto">
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2.5 py-1 rounded-md bg-bgBase border border-borderSubtle font-mono text-[11px] text-zinc-300">WordPress</span>
+                <span class="px-2.5 py-1 rounded-md bg-bgBase border border-borderSubtle font-mono text-[11px] text-zinc-300">Elementor</span>
+                <span class="px-2.5 py-1 rounded-md bg-bgBase border border-borderSubtle font-mono text-[11px] text-zinc-300">Performance</span>
+              </div>
+              <div class="pt-4 border-t border-borderSubtle">
+                <a href="https://www.houdigitalmarketing.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-accentCyan hover:text-cyan-300 transition-colors">
+                  Visit Live Site &#8599;
+                </a>
+              </div>
+            </div>
+          </article>
+          <!-- Project 1: Vaid Randhawa [Shopify] -->
+          <article data-category="shopify" class="project-card flex flex-col h-full rounded-2xl bg-cardBg border border-borderSubtle p-6 hover:border-accentEmerald/60 hover:bg-cardHover transition-all">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md bg-accentEmerald/10 border border-accentEmerald/25 font-mono text-[11px] text-emerald-300">Shopify</span>
+              <span class="font-mono text-[11px] text-zinc-500">Dec 2025 – Jan 2026</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2.5">Vaid Randhawa</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+              Ayurvedic wellness Shopify store with end-to-end WATI WhatsApp automation (real-time order updates + AI-assisted product recommendation bot) and Razorpay payment integration.
+            </p>
+            <div class="mt-auto">
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2.5 py-1 rounded-md bg-bgBase border border-borderSubtle font-mono text-[11px] text-zinc-300">Shopify</span>
+                <span class="px-2.5 py-1 rounded-md bg-bgBase border border-borderSubtle font-mono text-[11px] text-zinc-300">WATI API</span>
+                <span class="px-2.5 py-1 rounded-md bg-bgBase border border-borderSubtle font-mono text-[11px] text-zinc-300">Razorpay</span>
+              </div>
+              <div class="pt-4 border-t border-borderSubtle">
+                <a href="https://vaidrandhawa.store/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-accentEmerald hover:text-emerald-300 transition-colors">
+                  Visit Live Site &#8599;
+                </a>
+              </div>
+            </div>
+          </article>
+
+         
+
+          <!-- Project 3: Pure Mist Fashions [Shopify] -->
+          <article data-category="shopify" class="project-card flex flex-col h-full rounded-2xl bg-cardBg border border-borderSubtle p-6 hover:border-accentEmerald/60 hover:bg-cardHover transition-all">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md bg-accentEmerald/10 border border-accentEmerald/25 font-mono text-[11px] text-emerald-300">Shopify</span>
+              <span class="font-mono text-[11px] text-zinc-500">Live Site</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2.5">Pure Mist Fashions</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+              Custom Shopify eCommerce fashion storefront designed for clean product discovery, mobile responsiveness, and smooth checkout experience.
+            </p>
+            <div class="mt-auto">
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2.5 py-1 rounded-md bg-bgBase border border-borderSubtle font-mono text-[11px] text-zinc-300">Shopify</span>
+                <span class="px-2.5 py-1 rounded-md bg-bgBase border border-borderSubtle font-mono text-[11px] text-zinc-300">eCommerce</span>
+                <span class="px-2.5 py-1 rounded-md bg-bgBase border border-borderSubtle font-mono text-[11px] text-zinc-300">Responsive UI</span>
+              </div>
+              <div class="pt-4 border-t border-borderSubtle">
+                <a href="https://puremistfashions.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-accentEmerald hover:text-emerald-300 transition-colors">
+                  Visit Live Site &#8599;
+                </a>
+              </div>
+            </div>
+          </article>
+
+         
+
+                  <!-- Project 7: Feliza Mental Wellness [WordPress] -->
+          <article data-category="wordpress" class="project-card flex flex-col h-full rounded-2xl bg-cardBg border border-borderSubtle p-6 hover:border-accentCyan/60 hover:bg-cardHover transition-all">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md bg-accentCyan/10 border border-accentCyan/25 font-mono text-[11px] text-cyan-300">WordPress</span>
+              <span class="font-mono text-[11px] text-zinc-500">Live Site</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2.5">Feliza Mental Wellness</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+              Online therapy platform website for individuals, couples and teens, with a therapist-matching intake flow, service pages, client testimonials and clear conversion-focused CTAs.
+            </p>
+            <div class="mt-auto">
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2.5 py-1 rounded-md bg-bgBase border border-borderSubtle font-mono text-[11px] text-zinc-300">WordPress</span>
+                <span class="px-2.5 py-1 rounded-md bg-bgBase border border-borderSubtle font-mono text-[11px] text-zinc-300">UI/UX</span>
+                <span class="px-2.5 py-1 rounded-md bg-bgBase border border-borderSubtle font-mono text-[11px] text-zinc-300">Lead Flow</span>
+              </div>
+              <div class="pt-4 border-t border-borderSubtle">
+                <a href="https://myfeliza.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-accentCyan hover:text-cyan-300 transition-colors">
+                  Visit Live Site &#8599;
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 8: Laurren Aesthetics [WordPress] -->
+          <article data-category="wordpress" class="project-card flex flex-col h-full rounded-2xl bg-cardBg border border-borderSubtle p-6 hover:border-accentCyan/60 hover:bg-cardHover transition-all">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md bg-accentCyan/10 border border-accentCyan/25 font-mono text-[11px] text-cyan-300">WordPress</span>
+              <span class="font-mono text-[11px] text-zinc-500">Live Site</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2.5">Laurren Aesthetics</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+              Aesthetic clinic website with an online service booking and appointment system, detailed treatment pages, client stories and enquiry forms for a Chandigarh-based clinic.
+            </p>
+            <div class="mt-auto">
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2.5 py-1 rounded-md bg-bgBase border border-borderSubtle font-mono text-[11px] text-zinc-300">WordPress</span>
+                <span class="px-2.5 py-1 rounded-md bg-bgBase border border-borderSubtle font-mono text-[11px] text-zinc-300">Booking System</span>
+                <span class="px-2.5 py-1 rounded-md bg-bgBase border border-borderSubtle font-mono text-[11px] text-zinc-300">Appointments</span>
+              </div>
+              <div class="pt-4 border-t border-borderSubtle">
+                <a href="https://laurrenaesthetics.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-accentCyan hover:text-cyan-300 transition-colors">
+                  Visit Live Site &#8599;
+                </a>
+              </div>
+            </div>
+          </article>
+           <!-- Project 4: Bright Smile Dental OS [Full-Stack / JS] -->
+          <article data-category="fullstack" class="project-card flex flex-col h-full rounded-2xl bg-cardBg border border-borderSubtle p-6 hover:border-zinc-500 hover:bg-cardHover transition-all">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/25 font-mono text-[11px] text-emerald-300">Full-Stack / JS</span>
+              <span class="font-mono text-[11px] text-zinc-500">Oct 2026 – Nov 2026</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2.5">Bright Smile Dental OS</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+              Full-stack dental clinic management dashboard and AI booking system with Next.js and SQL, database locking/concurrency controls to prevent double-bookings, and context-aware multi-turn AI chat.
+            </p>
+            <div class="mt-auto">
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2.5 py-1 rounded-md bg-bgBase border border-borderSubtle font-mono text-[11px] text-zinc-300">Next.js</span>
+                <span class="px-2.5 py-1 rounded-md bg-bgBase border border-borderSubtle font-mono text-[11px] text-zinc-300">SQL</span>
+                <span class="px-2.5 py-1 rounded-md bg-bgBase border border-borderSubtle font-mono text-[11px] text-zinc-300">AI Chat</span>
+              </div>
+              <div class="pt-4 border-t border-borderSubtle flex items-center gap-2 font-mono text-xs text-zinc-500">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                </svg>
+                <span>Internal / Private Build</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 5: WordPress CMS System [WordPress] -->
+          <article data-category="wordpress" class="project-card flex flex-col h-full rounded-2xl bg-cardBg border border-borderSubtle p-6 hover:border-zinc-500 hover:bg-cardHover transition-all">
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-md bg-accentCyan/10 border border-accentCyan/25 font-mono text-[11px] text-cyan-300">WordPress</span>
+              <span class="font-mono text-[11px] text-zinc-500">Custom Theme</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2.5">WordPress CMS System</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+              Custom WordPress theme built from scratch for a real estate platform using Advanced Custom Fields (ACF) for intuitive, flexible content management.
+            </p>
+            <div class="mt-auto">
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2.5 py-1 rounded-md bg-bgBase border border-borderSubtle font-mono text-[11px] text-zinc-300">WordPress</span>
+                <span class="px-2.5 py-1 rounded-md bg-bgBase border border-borderSubtle font-mono text-[11px] text-zinc-300">ACF</span>
+                <span class="px-2.5 py-1 rounded-md bg-bgBase border border-borderSubtle font-mono text-[11px] text-zinc-300">PHP</span>
+              </div>
+              <div class="pt-4 border-t border-borderSubtle flex items-center gap-2 font-mono text-xs text-zinc-500">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                </svg>
+                <span>Internal / Private Build</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EXPERIENCE TIMELINE -->
+    <section id="experience" class="py-20 border-t border-borderSubtle">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12">
+          <p class="font-mono text-xs uppercase tracking-widest text-accentEmerald mb-2">02 / Track Record</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Experience</h2>
+        </div>
+
+        <div class="relative border-l border-borderSubtle ml-3 sm:ml-4 space-y-8">
+          <!-- Code Counsel -->
+          <div class="relative pl-7 sm:pl-10">
+            <span class="absolute -left-[7px] top-1.5 w-3.5 h-3.5 rounded-full bg-accentEmerald ring-4 ring-bgBase"></span>
+            <div class="p-6 rounded-2xl bg-cardBg border border-borderSubtle hover:border-accentEmerald/40 transition-colors">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2.5">
+                <h3 class="text-lg font-bold text-white">Code Counsel <span class="text-accentEmerald font-medium">— Senior Frontend Developer</span></h3>
+                <span class="font-mono text-xs text-emerald-300 bg-accentEmerald/10 border border-accentEmerald/20 px-2.5 py-1 rounded-md w-fit">Apr 2025 – Present</span>
+              </div>
+              <p class="text-sm text-zinc-400 leading-relaxed">
+                Custom WordPress/WooCommerce &amp; Shopify builds, Hostinger hPanel/SSH/Cloudflare deployments, GTM/GA4/Meta Pixel tracking, client discovery, malware cleanup &amp; site hardening.
+              </p>
+            </div>
+          </div>
+
+          <!-- Webcooks -->
+          <div class="relative pl-7 sm:pl-10">
+            <span class="absolute -left-[6px] top-1.5 w-3 h-3 rounded-full bg-accentCyan ring-4 ring-bgBase"></span>
+            <div class="p-6 rounded-2xl bg-cardBg border border-borderSubtle hover:border-accentCyan/40 transition-colors">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2.5">
+                <h3 class="text-lg font-bold text-white">Webcooks <span class="text-zinc-300 font-medium">— Frontend Developer</span></h3>
+                <span class="font-mono text-xs text-zinc-400 bg-bgBase border border-borderSubtle px-2.5 py-1 rounded-md w-fit">Jul 2024 – Mar 2025</span>
+              </div>
+              <p class="text-sm text-zinc-400 leading-relaxed">
+                Performance optimization, responsive UI components, Figma-to-code, cross-browser compatibility.
+              </p>
+            </div>
+          </div>
+
+          <!-- Aesthetik Vision -->
+          <div class="relative pl-7 sm:pl-10">
+            <span class="absolute -left-[6px] top-1.5 w-3 h-3 rounded-full bg-zinc-500 ring-4 ring-bgBase"></span>
+            <div class="p-6 rounded-2xl bg-cardBg border border-borderSubtle hover:border-zinc-500 transition-colors">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2.5">
+                <h3 class="text-lg font-bold text-white">Aesthetik Vision <span class="text-zinc-300 font-medium">— Frontend Developer</span></h3>
+                <span class="font-mono text-xs text-zinc-400 bg-bgBase border border-borderSubtle px-2.5 py-1 rounded-md w-fit">Nov 2023 – Jul 2024</span>
+              </div>
+              <p class="text-sm text-zinc-400 leading-relaxed">
+                Custom WordPress themes, reusable component libraries, HTML/CSS/JS builds.
+              </p>
+            </div>
+          </div>
+
+          <!-- VRHunec -->
+          <div class="relative pl-7 sm:pl-10">
+            <span class="absolute -left-[6px] top-1.5 w-3 h-3 rounded-full bg-zinc-500 ring-4 ring-bgBase"></span>
+            <div class="p-6 rounded-2xl bg-cardBg border border-borderSubtle hover:border-zinc-500 transition-colors">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2.5">
+                <h3 class="text-lg font-bold text-white">VRHunec <span class="text-zinc-300 font-medium">— Frontend Developer</span></h3>
+                <span class="font-mono text-xs text-zinc-400 bg-bgBase border border-borderSubtle px-2.5 py-1 rounded-md w-fit">Sep 2022 – Oct 2023</span>
+              </div>
+              <p class="text-sm text-zinc-400 leading-relaxed">
+                Responsive web apps, Shopify theme customization, Webflow builds, UI animations.
+              </p>
+            </div>
+          </div>
+
+          <!-- SimbaQuartz -->
+          <div class="relative pl-7 sm:pl-10">
+            <span class="absolute -left-[6px] top-1.5 w-3 h-3 rounded-full bg-zinc-500 ring-4 ring-bgBase"></span>
+            <div class="p-6 rounded-2xl bg-cardBg border border-borderSubtle hover:border-zinc-500 transition-colors">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2.5">
+                <h3 class="text-lg font-bold text-white">SimbaQuartz <span class="text-zinc-300 font-medium">— Jr. Web Developer</span></h3>
+                <span class="font-mono text-xs text-zinc-400 bg-bgBase border border-borderSubtle px-2.5 py-1 rounded-md w-fit">Mar 2021 – Mar 2022</span>
+              </div>
+              <p class="text-sm text-zinc-400 leading-relaxed">
+                Frontend layouts, debugging, Webflow Figma conversions.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TECHNICAL SKILLS GRID -->
+    <section id="skills" class="py-20 border-t border-borderSubtle">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12">
+          <p class="font-mono text-xs uppercase tracking-widest text-accentEmerald mb-2">03 / Capabilities</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">Technical Skills</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Card 1 -->
+          <div class="p-6 rounded-2xl bg-cardBg border border-borderSubtle">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-accentEmerald mb-4">Languages &amp; Frameworks</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-bgBase border border-borderSubtle text-sm text-zinc-200">JavaScript</span>
+              <span class="px-3 py-1.5 rounded-lg bg-bgBase border border-borderSubtle text-sm text-zinc-200">React.js</span>
+              <span class="px-3 py-1.5 rounded-lg bg-bgBase border border-borderSubtle text-sm text-zinc-200">Next.js</span>
+              <span class="px-3 py-1.5 rounded-lg bg-bgBase border border-borderSubtle text-sm text-zinc-200">Node.js</span>
+              <span class="px-3 py-1.5 rounded-lg bg-bgBase border border-borderSubtle text-sm text-zinc-200">PHP</span>
+              <span class="px-3 py-1.5 rounded-lg bg-bgBase border border-borderSubtle text-sm text-zinc-200">SQL</span>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="p-6 rounded-2xl bg-cardBg border border-borderSubtle">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-accentCyan mb-4">CMS &amp; eCommerce</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-bgBase border border-borderSubtle text-sm text-zinc-200">WordPress (Custom Themes)</span>
+              <span class="px-3 py-1.5 rounded-lg bg-bgBase border border-borderSubtle text-sm text-zinc-200">WooCommerce</span>
+              <span class="px-3 py-1.5 rounded-lg bg-bgBase border border-borderSubtle text-sm text-zinc-200">Shopify</span>
+              <span class="px-3 py-1.5 rounded-lg bg-bgBase border border-borderSubtle text-sm text-zinc-200">Webflow</span>
+              <span class="px-3 py-1.5 rounded-lg bg-bgBase border border-borderSubtle text-sm text-zinc-200">Elementor</span>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="p-6 rounded-2xl bg-cardBg border border-borderSubtle">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-accentEmerald mb-4">Frontend &amp; UI</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-bgBase border border-borderSubtle text-sm text-zinc-200">HTML5</span>
+              <span class="px-3 py-1.5 rounded-lg bg-bgBase border border-borderSubtle text-sm text-zinc-200">CSS3</span>
+              <span class="px-3 py-1.5 rounded-lg bg-bgBase border border-borderSubtle text-sm text-zinc-200">Tailwind CSS</span>
+              <span class="px-3 py-1.5 rounded-lg bg-bgBase border border-borderSubtle text-sm text-zinc-200">Bootstrap</span>
+              <span class="px-3 py-1.5 rounded-lg bg-bgBase border border-borderSubtle text-sm text-zinc-200">Responsive Design</span>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="p-6 rounded-2xl bg-cardBg border border-borderSubtle">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-accentCyan mb-4">Security &amp; Infrastructure</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-bgBase border border-borderSubtle text-sm text-zinc-200">Cloudflare</span>
+              <span class="px-3 py-1.5 rounded-lg bg-bgBase border border-borderSubtle text-sm text-zinc-200">SSH</span>
+              <span class="px-3 py-1.5 rounded-lg bg-bgBase border border-borderSubtle text-sm text-zinc-200">Hostinger hPanel</span>
+              <span class="px-3 py-1.5 rounded-lg bg-bgBase border border-borderSubtle text-sm text-zinc-200">Malware Removal</span>
+              <span class="px-3 py-1.5 rounded-lg bg-bgBase border border-borderSubtle text-sm text-zinc-200">PowerShell</span>
+              <span class="px-3 py-1.5 rounded-lg bg-bgBase border border-borderSubtle text-sm text-zinc-200">Git</span>
+              <span class="px-3 py-1.5 rounded-lg bg-bgBase border border-borderSubtle text-sm text-zinc-200">GitHub</span>
+              <span class="px-3 py-1.5 rounded-lg bg-bgBase border border-borderSubtle text-sm text-zinc-200">Firebase</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT SECTION -->
+    <section id="contact" class="py-20 border-t border-borderSubtle">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- Direct Info -->
+          <div class="lg:col-span-5">
+            <p class="font-mono text-xs uppercase tracking-widest text-accentEmerald mb-2">04 / Contact</p>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-4">
+              Let’s build something great together.
+            </h2>
+            <p class="text-zinc-400 text-base leading-relaxed mb-8">
+              Open for freelance projects, agency partnerships, and full-time roles. Reach out directly or send a quick brief using the form.
+            </p>
+
+            <div class="space-y-3.5">
+              <!-- Email Copy -->
+              <button type="button" onclick="copyText('preetbajwa4550@gmail.com', 'Email copied to clipboard!')" class="w-full flex items-center justify-between gap-3 p-4 rounded-xl bg-cardBg border border-borderSubtle hover:border-accentEmerald/60 transition-colors text-left group">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 shrink-0 rounded-lg bg-accentEmerald/10 border border-accentEmerald/20 flex items-center justify-center text-accentEmerald">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                    </svg>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="font-mono text-[11px] text-zinc-500">Email (Click to copy)</div>
+                    <div class="text-sm font-medium text-white truncate">preetbajwa4550@gmail.com</div>
+                  </div>
+                </div>
+                <span class="shrink-0 font-mono text-xs text-accentEmerald group-hover:underline">Copy</span>
+              </button>
+
+              <!-- Phone Copy -->
+              <button type="button" onclick="copyText('+91 79737 91910', 'Phone number copied to clipboard!')" class="w-full flex items-center justify-between gap-3 p-4 rounded-xl bg-cardBg border border-borderSubtle hover:border-accentCyan/60 transition-colors text-left group">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 shrink-0 rounded-lg bg-accentCyan/10 border border-accentCyan/20 flex items-center justify-center text-accentCyan">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                    </svg>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="font-mono text-[11px] text-zinc-500">Phone (Click to copy)</div>
+                    <div class="text-sm font-medium text-white">+91 79737 91910</div>
+                  </div>
+                </div>
+                <span class="shrink-0 font-mono text-xs text-accentCyan group-hover:underline">Copy</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Client Inquiry Form -->
+          <div class="lg:col-span-7">
+            <form id="contact-form" novalidate class="p-6 sm:p-8 rounded-2xl bg-cardBg border border-borderSubtle space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="name" class="block font-mono text-xs text-zinc-300 mb-2">Name *</label>
+                  <input id="name" type="text" placeholder="Your name" class="w-full px-4 py-3 rounded-xl bg-bgBase border border-borderSubtle text-white text-sm placeholder-zinc-500 focus:outline-none focus:border-accentEmerald transition-colors" />
+                  <p id="error-name" class="hidden mt-1.5 text-xs text-rose-400">Please enter your name.</p>
+                </div>
+                <div>
+                  <label for="email" class="block font-mono text-xs text-zinc-300 mb-2">Email *</label>
+                  <input id="email" type="email" placeholder="you@company.com" class="w-full px-4 py-3 rounded-xl bg-bgBase border border-borderSubtle text-white text-sm placeholder-zinc-500 focus:outline-none focus:border-accentEmerald transition-colors" />
+                  <p id="error-email" class="hidden mt-1.5 text-xs text-rose-400">Please enter a valid email address.</p>
+                </div>
+              </div>
+
+              <div>
+                <label for="project-type" class="block font-mono text-xs text-zinc-300 mb-2">Project Type *</label>
+                <select id="project-type" class="w-full px-4 py-3 rounded-xl bg-bgBase border border-borderSubtle text-white text-sm focus:outline-none focus:border-accentEmerald transition-colors">
+                  <option value="">Select a project type...</option>
+                  <option value="Shopify Store / Customization">Shopify Store / Customization</option>
+                  <option value="WordPress / Elementor / WooCommerce">WordPress / Elementor / WooCommerce</option>
+                  <option value="React / Next.js Full-Stack App">React / Next.js Full-Stack App</option>
+                  <option value="Site Speed / Hosting / Security Hardening">Site Speed / Hosting / Security Hardening</option>
+                  <option value="Full-Time Role / Other">Full-Time Role / Other</option>
+                </select>
+                <p id="error-type" class="hidden mt-1.5 text-xs text-rose-400">Please select a project type.</p>
+              </div>
+
+              <div>
+                <label for="message" class="block font-mono text-xs text-zinc-300 mb-2">Message *</label>
+                <textarea id="message" rows="4" placeholder="Tell me about your project, timeline, or goals..." class="w-full px-4 py-3 rounded-xl bg-bgBase border border-borderSubtle text-white text-sm placeholder-zinc-500 focus:outline-none focus:border-accentEmerald transition-colors resize-none"></textarea>
+                <p id="error-message" class="hidden mt-1.5 text-xs text-rose-400">Please write a brief message (at least 10 characters).</p>
+              </div>
+
+              <button type="submit" id="submit-btn" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-accentEmerald text-zinc-950 font-semibold text-sm hover:bg-emerald-400 transition-colors">
+                Send Inquiry
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CLEAN FOOTER -->
+  <footer class="relative z-10 border-t border-borderSubtle py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
+      <div>&copy; 2026 Lovepreet Singh. All rights reserved.</div>
+      <div class="font-mono">Built with clean code &amp; Tailwind CSS.</div>
+    </div>
+  </footer>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-cardBg border border-accentEmerald/50 text-sm font-medium text-white shadow-2xl flex items-center gap-2 opacity-0 pointer-events-none translate-y-3 transition-all duration-300">
+    <svg class="w-4 h-4 text-accentEmerald shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+    </svg>
+    <span id="toast-text">Copied!</span>
+  </div>
+
+  <script>
+    // 1. Mobile Hamburger Menu Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-menu-open');
+    const iconClose = document.getElementById('icon-menu-close');
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+      mobileBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    mobileBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', !isHidden);
+      iconClose.classList.toggle('hidden', isHidden);
+      mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+
+    // 2. Project Filter Tabs
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+
+        filterButtons.forEach((b) => {
+          b.classList.remove('bg-accentEmerald', 'text-zinc-950', 'border-accentEmerald');
+          b.classList.add('bg-cardBg', 'text-zinc-300', 'border-borderSubtle');
+        });
+        btn.classList.remove('bg-cardBg', 'text-zinc-300', 'border-borderSubtle');
+        btn.classList.add('bg-accentEmerald', 'text-zinc-950', 'border-accentEmerald');
+
+        projectCards.forEach((card) => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 3. Toast Notification Helper
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = message;
+      toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+      }, 2800);
+    }
+
+    // 4. Copy to Clipboard (iFrame-safe using execCommand)
+    function copyText(text, toastMessage) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(toastMessage);
+      } catch (err) {
+        showToast('Please copy manually: ' + text);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // 5. Contact Form Inline Validation & Submission
+    const form = document.getElementById('contact-form');
+    const nameInput = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+    const typeInput = document.getElementById('project-type');
+    const messageInput = document.getElementById('message');
+
+    const errorName = document.getElementById('error-name');
+    const errorEmail = document.getElementById('error-email');
+    const errorType = document.getElementById('error-type');
+    const errorMessage = document.getElementById('error-message');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      let isValid = true;
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!nameInput.value.trim()) {
+        errorName.classList.remove('hidden');
+        isValid = false;
+      } else {
+        errorName.classList.add('hidden');
+      }
+
+      if (!emailRegex.test(emailInput.value.trim())) {
+        errorEmail.classList.remove('hidden');
+        isValid = false;
+      } else {
+        errorEmail.classList.add('hidden');
+      }
+
+      if (!typeInput.value) {
+        errorType.classList.remove('hidden');
+        isValid = false;
+      } else {
+        errorType.classList.add('hidden');
+      }
+
+      if (messageInput.value.trim().length < 10) {
+        errorMessage.classList.remove('hidden');
+        isValid = false;
+      } else {
+        errorMessage.classList.add('hidden');
+      }
+
+      if (!isValid) return;
+
+      form.reset();
+      showToast('Inquiry sent! Lovepreet will get back to you shortly.');
+    });
+  </script>
+</body>
+</html>
